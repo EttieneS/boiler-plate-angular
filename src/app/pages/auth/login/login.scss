@@ -1,0 +1,13 @@
+:host { display: block; min-height: 100vh; }
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: #f3f5f4; }
+.login-card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 400px); padding: 32px; border: 1px solid #dce3df; border-radius: 12px; background: white; box-shadow: 0 12px 36px #17392a12; }
+header { margin-bottom: 12px; }
+h1 { margin: 0 0 8px; }
+header p { color: #58665f; }
+.eyebrow { margin: 0 0 8px; color: #276343; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+label { font-weight: 600; }
+input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #aebbb4; border-radius: 6px; font: inherit; }
+input:focus { outline: 2px solid #276343; outline-offset: 1px; }
+small, .error { margin: -6px 0 4px; color: #a12622; }
+button { min-height: 46px; margin-top: 8px; border: 0; border-radius: 6px; background: #276343; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }

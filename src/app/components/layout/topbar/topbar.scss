@@ -1,0 +1,98 @@
+:host
+{
+  display: block;
+  position: relative;
+  z-index: 6;
+}
+
+.topbar
+{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 0 20px;
+  background: #244c36;
+  color: #fff;
+}
+
+.menu-toggle
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-toggle:hover
+{
+  background: #ffffff1a;
+}
+
+.brand
+{
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.spacer
+{
+  flex: 1;
+}
+
+.user-name
+{
+  max-width: 40%;
+  overflow: hidden;
+  opacity: .85;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-button
+{
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #ffffff80;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.logout-button:hover
+{
+  background: #ffffff1a;
+}
+
+@media (min-width: 768px)
+{
+  .menu-toggle
+  {
+    display: none;
+  }
+}
+
+@media (max-width: 599px)
+{
+  .topbar
+  {
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .user-name
+  {
+    display: none;
+  }
+}

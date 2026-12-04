@@ -1,0 +1,99 @@
+.page-header
+{
+  margin: 8px 0 24px;
+}
+
+h1
+{
+  margin: 0;
+  color: #183d2c;
+}
+
+.page-header p
+{
+  margin-top: 8px;
+  color: #58665f;
+}
+
+.user-form
+{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 540px);
+  padding: 24px;
+  border: 1px solid #dce3df;
+  border-radius: 8px;
+  background: white;
+}
+
+label
+{
+  margin-top: 4px;
+  color: #34483c;
+  font-weight: 600;
+}
+
+input
+{
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #aebbb4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input:focus
+{
+  outline: 2px solid #276343;
+  outline-offset: 1px;
+}
+
+small,
+.field-error
+{
+  margin: 0;
+  color: #a12622;
+}
+
+.actions
+{
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.actions a,
+button
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #276343;
+  border-radius: 6px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions a
+{
+  background: white;
+  color: #276343;
+}
+
+button
+{
+  background: #276343;
+  color: white;
+}
+
+button:disabled
+{
+  opacity: .6;
+  cursor: wait;
+}

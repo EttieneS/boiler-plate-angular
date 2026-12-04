@@ -1,0 +1,7 @@
+<app-topbar [menuOpen]="menuOpen()" (menuToggle)="toggleMenu()"></app-topbar>
+<div class="app-container">
+  <app-sidebar [open]="menuOpen()" (navigated)="closeMenu()"></app-sidebar>
+  <main class="app-content">
+    <router-outlet />
+  </main>
+</div>

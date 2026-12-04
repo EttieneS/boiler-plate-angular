@@ -1,0 +1,14 @@
+<aside id="main-navigation" class="sidebar" [class.open]="open()">
+  <div class="sidebar-heading">NAVIGATION</div>
+  <nav aria-label="Main navigation">
+    <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="navigated.emit()">
+      <span class="entry-label">Dashboard</span>
+      <span class="entry-description">Overview</span>
+    </a>
+    <a *ngIf="canReadUsers()" routerLink="/users" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="navigated.emit()">
+      <span class="entry-label">Users</span>
+      <span class="entry-description">View and create accounts</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">Application</div>
+</aside>

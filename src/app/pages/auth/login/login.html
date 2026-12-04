@@ -1,0 +1,28 @@
+<main class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="submit()">
+    <header>
+      <p class="eyebrow">Account access</p>
+      <h1>Sign in</h1>
+      <p>Enter your account details to continue.</p>
+    </header>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" formControlName="email" />
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small>Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" formControlName="password" />
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small>Password is required.</small>
+    }
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+</main>

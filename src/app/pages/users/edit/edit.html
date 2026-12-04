@@ -1,0 +1,44 @@
+<header class="page-header">
+  <div>
+    <h1>Edit user</h1>
+    <p>Update account details, password, or assigned roles.</p>
+  </div>
+</header>
+
+<p class="status" role="status" [hidden]="!loading()">Loading user...</p>
+
+<form class="user-form" [formGroup]="form" (ngSubmit)="update()" novalidate [hidden]="loading()">
+  <label for="name">Name</label>
+  <input id="name" type="text" formControlName="name" autocomplete="name" maxlength="255" />
+  <small [hidden]="!form.controls.name.touched || form.controls.name.valid">Enter a name.</small>
+  <p class="field-error" role="alert" [hidden]="!fieldError('name')">{{ fieldError('name') }}</p>
+
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email" autocomplete="email" maxlength="255" />
+  <small [hidden]="!form.controls.email.touched || form.controls.email.valid">Enter a valid email address.</small>
+  <p class="field-error" role="alert" [hidden]="!fieldError('email')">{{ fieldError('email') }}</p>
+
+  <label for="password">New password (optional)</label>
+  <input id="password" type="password" formControlName="password" autocomplete="new-password" maxlength="128" />
+  <small [hidden]="!form.controls.password.touched || form.controls.password.valid">Use at least 8 characters.</small>
+  <p class="field-error" role="alert" [hidden]="!fieldError('password')">{{ fieldError('password') }}</p>
+
+  <label for="passwordConfirmation">Confirm new password</label>
+  <input id="passwordConfirmation" type="password" formControlName="passwordConfirmation" autocomplete="new-password" />
+  <p class="field-error" role="alert" [hidden]="!fieldError('passwordConfirmation')">{{ fieldError('passwordConfirmation') }}</p>
+
+  <fieldset>
+    <legend>Roles</legend>
+    <label *ngFor="let role of roles()">
+      <input type="checkbox" [checked]="form.controls.roleIds.value.includes(role.id)" (change)="toggleRole(role.id, $event)" />
+      {{ role.name }}
+    </label>
+    <p class="field-error" role="alert" [hidden]="!form.controls.roleIds.touched || form.controls.roleIds.valid">Select at least one role.</p>
+    <p class="field-error" role="alert" [hidden]="!fieldError('roleIds')">{{ fieldError('roleIds') }}</p>
+  </fieldset>
+
+  <div class="actions">
+    <a routerLink="/users">Cancel</a>
+    <button type="submit" [disabled]="submitting()">{{ submitting() ? 'Saving…' : 'Save changes' }}</button>
+  </div>
+</form>

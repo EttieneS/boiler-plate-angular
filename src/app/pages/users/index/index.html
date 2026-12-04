@@ -1,0 +1,70 @@
+<header class="page-header">
+  <div>
+    <h1>Users</h1>
+    <p>View and create user accounts.</p>
+  </div>
+  <a class="primary-link" routerLink="/users/create">Create user</a>
+</header>
+
+<p class="status" role="status" [hidden]="!loading()">Loading users...</p>
+
+<section class="error-state" role="alert" [hidden]="!failed()">
+  <p>Users could not be loaded.</p>
+  <button type="button" (click)="retry()" [disabled]="loading()">Retry</button>
+</section>
+
+<ng-container *ngIf="result() as page">
+  <section class="table-container" [hidden]="loading() || failed()">
+    <table mat-table [dataSource]="page.items">
+      <caption class="visually-hidden">User accounts</caption>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef scope="col">Name</th>
+        <td mat-cell *matCellDef="let user">{{ user.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef scope="col">Email</th>
+        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+      </ng-container>
+      <ng-container matColumnDef="roles">
+        <th mat-header-cell *matHeaderCellDef scope="col">Roles</th>
+        <td mat-cell *matCellDef="let user">
+          <span *ngFor="let role of user.roles; let last = last">{{ role.name }}<span *ngIf="!last">, </span></span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef scope="col">Created</th>
+        <td mat-cell *matCellDef="let user">{{ user.createdAt | date: 'mediumDate' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="isActive">
+        <th mat-header-cell *matHeaderCellDef scope="col">Status</th>
+        <td mat-cell *matCellDef="let user">{{ user.isActive ? 'Active' : 'Inactive' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef scope="col">Actions</th>
+        <td mat-cell *matCellDef="let user">
+          <a [routerLink]="['/users', user.id, 'edit']">Edit</a>
+          <button type="button" (click)="toggleActive(user)" [disabled]="updatingUserId() !== null">
+            {{ updatingUserId() === user.id ? 'Saving…' : user.isActive ? 'Deactivate' : 'Activate' }}
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let user; columns: displayedColumns"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell empty-state" colspan="6">No users found.</td>
+      </tr>
+    </table>
+  </section>
+
+  <mat-paginator
+    [length]="page.total"
+    [pageSize]="page.perPage"
+    [pageIndex]="page.currentPage - 1"
+    [pageSizeOptions]="pageSizeOptions"
+    [disabled]="loading()"
+    (page)="onPage($event)"
+    aria-label="Select users page">
+  </mat-paginator>
+</ng-container>
